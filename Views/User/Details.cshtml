@@ -1,0 +1,39 @@
+﻿@model Day04Lab_Layout.Models.User
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Chi tiết người dùng";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h3>Chi tiết người dùng</h3>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <!-- Avatar -->
+                <div class="col-md-4 text-center">
+                    <img src="@Model.AvatarUrl" class="img-fluid rounded-circle mb-3" style="max-width:150px;" alt="User Avatar" />
+                    <h5>@Model.FullName</h5>
+                    <span class="badge badge-info">@Model.Role</span>
+                </div>
+
+                <!-- Thông tin -->
+                <div class="col-md-8">
+                    <p><strong>Email:</strong> @Model.Email</p>
+                    <p>
+                        <strong>Trạng thái:</strong>
+                        <span class="badge @(Model.Status == "Hoạt động" ? "badge-success" : Model.Status == "Khoá" ? "badge-danger" : "badge-warning")">
+                            @Model.Status
+                        </span>
+                    </p>
+                    <p><strong>Ngày tạo:</strong> @Model.CreatedAt.ToString("dd/MM/yyyy")</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-footer text-right">
+            <a asp-controller="User" asp-action="Index" class="btn btn-secondary">Quay lại</a>
+        </div>
+    </div>
+</div>

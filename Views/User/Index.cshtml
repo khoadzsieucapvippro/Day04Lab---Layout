@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Day04Lab_Layout.Models.User>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewBag.Title = "Người dùng";
+}
+
+<div class="container-fluid">
+    <h1 class="mb-4">Quản lý người dùng</h1>
+
+    <table class="table table-bordered table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>#</th>
+                <th>Tên</th>
+                <th>Email</th>
+                <th>Vai trò</th>
+                <th>Trạng thái</th>
+                <th>Hành động</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.FullName</td>
+                    <td>@u.Email</td>
+                    <td>@u.Role</td>
+                    <td>
+                        <span class="badge @(u.Status == "Hoạt động" ? "badge-success" : u.Status == "Khoá" ? "badge-danger" : "badge-warning")">
+                            @u.Status
+                        </span>
+                    </td>
+                    <td>
+                        <a asp-controller="User" asp-action="Details" asp-route-id="@u.Id" class="btn btn-sm btn-primary">
+                            Chi tiết
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
